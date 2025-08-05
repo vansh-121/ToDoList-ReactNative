@@ -1,20 +1,30 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import TodoListScreen from './src/screens/TodoListScreen';
+import AddEditTodoScreen from './src/screens/AddEditTodoScreen';
+
+const Stack = createStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+    <NavigationContainer>
       <StatusBar style="auto" />
-    </View>
+      <Stack.Navigator initialRouteName="TodoList">
+        <Stack.Screen 
+          name="TodoList" 
+          component={TodoListScreen} 
+          options={{ title: 'My Todos' }}
+        />
+        <Stack.Screen 
+          name="AddEditTodo" 
+          component={AddEditTodoScreen} 
+          options={({ route }) => ({
+            title: route.params?.todo ? 'Edit Todo' : 'Add Todo'
+          })}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
